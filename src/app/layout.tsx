@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import social from "../../design-system/assets/social.png";
 import "./globals.css";
 
 const title = "Serhii Buriak | Full-stack Developer in Calgary";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     description,
     type: "profile",
     siteName: "thebeet.dev",
-    images: ["/rockies.webp"],
+    images: [{ url: social.src, width: social.width, height: social.height, alt: "Serhii Buriak • Full-stack Developer • thebeet.dev" }],
   },
 };
 

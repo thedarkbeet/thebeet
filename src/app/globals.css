@@ -1,22 +1,4 @@
-:root {
-  color-scheme: dark;
-  --bg: #0a0b11;
-  --card: #12131d;
-  --ink: #f7f7fb;
-  --text: #b5b7c6;
-  --line: #272935;
-  --accent: #ff6291;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f7f7fc;
-  --card: white;
-  --ink: #151621;
-  --text: #525568;
-  --line: #dcdde7;
-  --accent: #ae194f;
-}
+@import "../../design-system/beet.css";
 * {
   box-sizing: border-box;
 }
@@ -37,14 +19,11 @@ dd {
 body {
   background: var(--bg);
   color: var(--ink);
-  font:
-    16px/1.6 "Helvetica Neue",
-    Arial,
-    sans-serif;
+  font: var(--body)/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 .wrap {
-  width: min(86%, 1160px);
+  width: min(86%, var(--measure));
   margin-inline: auto;
 }
 a,
@@ -56,10 +35,10 @@ button {
   gap: 9px;
   font-weight: 500;
   transition:
-    color 0.18s,
-    background 0.18s,
-    border-color 0.18s,
-    transform 0.18s;
+    color var(--motion),
+    background var(--motion),
+    border-color var(--motion),
+    transform var(--motion);
 }
 button {
   background: none;
@@ -69,12 +48,12 @@ button {
   width: 42px;
   height: 42px;
 }
-a:hover,
-button:hover {
+a:where(:not(.beet-button)):hover,
+button:where(:not(.beet-button)):hover {
   color: var(--accent);
 }
 :focus-visible {
-  outline: 3px solid #759aff;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 .skip {
@@ -108,13 +87,6 @@ footer {
 }
 .brand {
   margin-right: auto;
-  font-size: 22px;
-  letter-spacing: -1px;
-  font-weight: 750;
-  gap: 10px;
-}
-.brand span span {
-  color: var(--accent);
 }
 nav {
   gap: 34px;
@@ -138,8 +110,7 @@ nav {
 [data-theme="light"] .moon {
   display: block;
 }
-.contact-link,
-.actions a {
+.contact-link {
   padding: 0 18px;
   height: 42px;
   border-radius: 9px;
@@ -148,7 +119,6 @@ nav {
   font-size: 15px;
 }
 .contact-link:hover,
-.actions a:hover,
 .card:hover {
   border-color: var(--accent);
 }
@@ -159,10 +129,36 @@ nav {
 .hero {
   position: relative;
   isolation: isolate;
-  color: #faf9ff;
+  color: var(--ink);
+  background: var(--hero-surface);
+  border-bottom: 1px solid var(--line);
+  --hero-surface: var(--bg);
+  --hero-scene: url(/rockies-day.webp);
+  --hero-fade: linear-gradient(90deg, var(--bg), #f7f7fcf2 30%, #f7f7fcbf 44%, transparent 61%);
+  --hero-edge: linear-gradient(0deg, var(--bg), transparent 13%);
+  --hero-position: 75% 61%;
+  --hero-copy: var(--text);
+  --hero-status: var(--text);
+  --hero-secondary: #ffffffcf;
+  --hero-border: #c5c9da;
+}
+:root:not([data-theme="light"]) .hero {
+  --hero-surface: #090a12;
+  --hero-bottom: #0a0b11;
+  --hero-scene: url(/rockies.webp);
+  --hero-fade: linear-gradient(90deg, #090a12 0%, #090a12e0 29%, #090a1299 41%, transparent 59%);
+  --hero-edge: linear-gradient(0deg, #0a0b11, transparent 19%);
+  --hero-position: center;
+  --hero-copy: #c4c5d3;
+  --hero-status: #d6d7e3;
+  --hero-secondary: #11121cc9;
+  --hero-border: #393a48;
   --accent: #ff6795;
-  background: #090a12;
-  border-bottom: 1px solid #22232e;
+  --bg: #100d17;
+  --ink: #faf9ff;
+  --focus: #759aff;
+  --success: #62e3a1;
+  --line: #22232e;
 }
 .hero::before {
   content: "";
@@ -170,9 +166,9 @@ nav {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #090a12 0%, #090a12e0 29%, #090a1299 41%, transparent 59%),
-    linear-gradient(0deg, #0a0b11, transparent 19%),
-    url(/rockies.webp) center center / cover;
+    var(--hero-fade),
+    var(--hero-edge),
+    var(--hero-scene) var(--hero-position) / cover;
 }
 .hero .wrap {
   padding-block: clamp(72px, 6.5vw, 114px);
@@ -181,19 +177,19 @@ nav {
 small,
 li,
 dt {
-  font: 13px/1.5 var(--mono);
+  font: var(--label)/1.5 var(--mono);
 }
 .status {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #d6d7e3;
+  color: var(--hero-status);
 }
 .status::before {
   content: "";
   width: 8px;
   height: 8px;
-  background: #62e3a1;
+  background: var(--success);
   border-radius: 50%;
   box-shadow: 0 0 0 4px #64e7a117;
 }
@@ -207,7 +203,7 @@ h3 {
   line-height: 1.12;
 }
 h1 {
-  font-size: clamp(60px, 6.1vw, 92px);
+  font-size: var(--display);
   letter-spacing: -0.065em;
   margin: 23px 0 6px;
 }
@@ -230,33 +226,16 @@ small {
   max-width: min(440px, 41vw);
   margin-top: 20px;
   font-size: 18px;
-  color: #c4c5d3;
+  color: var(--hero-copy);
 }
 .actions {
   gap: 14px;
   margin-top: 30px;
   flex-wrap: wrap;
 }
-.actions a {
-  height: 48px;
-  padding-inline: 21px;
-  gap: 12px;
-}
 .hero .actions a:not(.primary) {
-  border-color: #393a48;
-  background: #11121cc9;
-}
-.actions .primary {
-  background: var(--accent);
-  color: var(--bg);
-  border-color: transparent;
-}
-.hero .actions .primary {
-  color: #100d17;
-}
-.actions a:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
+  border-color: var(--hero-border);
+  background: var(--hero-secondary);
 }
 main .wrap > section {
   padding: 62px 0 72px;
@@ -268,7 +247,7 @@ footer {
   gap: 12px;
 }
 h2 {
-  font-size: clamp(30px, 2.65vw, 40px);
+  font-size: var(--section);
 }
 .heading a,
 footer a {
@@ -290,9 +269,6 @@ footer a:hover {
   flex-direction: column;
   align-items: start;
   position: relative;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
   padding: 28px;
   gap: 12px;
   font-weight: 400;
@@ -316,7 +292,7 @@ footer a:hover {
   margin: 0 0 12px -3px;
 }
 h3 {
-  font-size: 24px;
+  font-size: var(--title);
   letter-spacing: -0.035em;
 }
 .card p {
@@ -330,13 +306,6 @@ ul {
   gap: 7px;
   margin-top: auto;
   list-style: none;
-}
-li {
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-  border-radius: 5px;
-  padding: 4px 8px;
-  color: var(--text);
-  font-size: 12px;
 }
 .split {
   display: grid;
@@ -383,11 +352,12 @@ footer {
   .cards {
     gap: 12px;
   }
-  .hero::before {
-    background-position: 46% center;
-    background-image:
-      linear-gradient(90deg, #090a12 0%, #090a12bf 48%, transparent 71%),
-      linear-gradient(0deg, #0a0b11, transparent 19%), url(/rockies.webp);
+  .hero {
+    --hero-fade: linear-gradient(90deg, var(--bg) 0%, #f7f7fce6 47%, transparent 70%);
+  }
+  :root:not([data-theme="light"]) .hero {
+    --hero-position: 46% center;
+    --hero-fade: linear-gradient(90deg, #090a12 0%, #090a12bf 48%, transparent 71%);
   }
   .intro {
     font-size: 17px;
@@ -446,8 +416,8 @@ footer {
   .hero .wrap {
     padding-block: 60px;
   }
-  .hero::before {
-    background-position: 46% center;
+  .hero {
+    --hero-position: 78% center;
   }
   .intro {
     max-width: 50vw;
@@ -466,14 +436,6 @@ footer {
   .bar {
     gap: 5px;
   }
-  .brand {
-    font-size: 19px;
-    gap: 6px;
-  }
-  .brand img {
-    width: 28px;
-    height: 28px;
-  }
   .contact-link {
     font-size: 13px;
     padding: 0 10px;
@@ -487,8 +449,8 @@ footer {
     top: auto;
     height: 64vw;
     background:
-      linear-gradient(#090a12, transparent 34%, transparent 82%, #0a0b11),
-      url(/rockies.webp) right bottom / cover;
+      linear-gradient(var(--hero-surface), transparent 34%, transparent 84%, var(--hero-bottom, var(--bg))),
+      var(--hero-scene) right bottom / cover;
   }
   .status {
     font-size: 12px;
@@ -504,17 +466,11 @@ footer {
     margin-top: 19px;
   }
   .role {
-    font-size: 24px;
+    font-size: var(--title);
   }
   .actions {
     gap: 10px;
     margin-top: 23px;
-  }
-  .actions a {
-    font-size: 14px;
-    height: 44px;
-    gap: 8px;
-    padding-inline: 15px;
   }
   .heading {
     flex-wrap: wrap;
@@ -552,16 +508,13 @@ footer {
   .contact-link svg {
     display: none;
   }
-  .brand {
-    font-size: 17px;
-  }
-  .actions a {
-    padding-inline: 11px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .card:hover {
+    transform: none;
   }
   * {
     transition: none !important;

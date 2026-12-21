@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 
+import { Brand } from "../../../design-system/components";
 import { Icon } from "../icons";
 
 function toggleTheme() {
@@ -32,11 +32,7 @@ export default function SiteHeader() {
     >
       <div className="wrap bar">
         <a className="brand" href="#top" onClick={() => setOpen(false)}>
-          <Image alt="" src="/icon.svg" width={34} height={34} />
-          <span>
-            thebeet
-            <span>.dev</span>
-          </span>
+          <Brand />
         </a>
         <button
           className="burger"

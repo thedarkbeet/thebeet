@@ -1,0 +1,219 @@
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0b11;
+  --card: #12131d;
+  --ink: #f7f7fb;
+  --text: #b5b7c6;
+  --line: #272935;
+  --accent: #ff6291;
+  --focus: #759aff;
+  --success: #62e3a1;
+  --error: #ff9586;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f7fc;
+  --card: #ffffff;
+  --ink: #151621;
+  --text: #525568;
+  --line: #dcdde7;
+  --accent: #ae194f;
+  --focus: #315ac8;
+  --success: #116941;
+  --error: #aa3422;
+}
+:root {
+  --leaf: #72d5a3;
+  --root: #ff467e;
+  --shine: #ffabbe;
+  --shade: #b8205a;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --display: clamp(60px, 6.1vw, 92px);
+  --section: clamp(30px, 2.65vw, 40px);
+  --title: 24px;
+  --body: 16px;
+  --label: 13px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 5px;
+  --radius-md: 9px;
+  --radius-lg: 16px;
+  --motion: 180ms;
+  --measure: 1160px;
+}
+.beet-brand {
+  display: inline-flex;
+  align-items: center;
+  font: 750 22px/1.2 var(--sans);
+  letter-spacing: -1px;
+  gap: 10px;
+  color: var(--ink);
+}
+.beet-brand span span {
+  color: var(--accent);
+}
+.beet-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  min-height: 48px;
+  gap: var(--space-3);
+  padding: 0 21px;
+  font: 600 15px/1.4 var(--sans);
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--motion),
+    border-color var(--motion),
+    background var(--motion);
+}
+.beet-button.primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: transparent;
+}
+.beet-button:hover:enabled,
+a.beet-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.beet-button.primary:hover {
+  background: color-mix(in srgb, var(--accent) 90%, var(--ink));
+}
+.beet-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.beet-button:focus-visible,
+.beet-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.beet-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.beet-tag {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  color: var(--text);
+  font: 12px/1.5 var(--mono);
+}
+.beet-input {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--text);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  font: var(--body)/1.4 var(--sans);
+  box-sizing: border-box;
+  width: 100%;
+}
+.beet-input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+@media (max-width: 650px) {
+  .beet-button {
+    min-height: 44px;
+    font-size: 14px;
+    gap: 8px;
+    padding-inline: 15px;
+  }
+  .beet-brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .beet-brand img,
+  .beet-mark {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (max-width: 370px) {
+  .beet-brand {
+    font-size: 17px;
+  }
+  .beet-button {
+    padding-inline: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+  .beet-button:hover:enabled,
+  a.beet-button:hover {
+    transform: none;
+  }
+}
+
+.beet-mark {
+  overflow: visible;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .beet-brand:hover .beet-leaf-left {
+    --lift-x: -2px;
+    --tilt: -14deg;
+    transform-origin: 9px 6px;
+    animation: beet-lift 620ms ease-in-out;
+  }
+  .beet-brand:hover .beet-leaf-right {
+    --lift-x: 2px;
+    --tilt: 14deg;
+    transform-origin: 10px 5px;
+    animation: beet-lift 620ms ease-in-out;
+  }
+  .beet-brand:hover .beet-root {
+    transform-origin: 9px 12px;
+    animation: beet-spin 420ms 100ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .beet-brand:hover .beet-spark {
+    transform-origin: 12.5px 8.5px;
+    animation: beet-flash 280ms 590ms ease-out;
+  }
+}
+@keyframes beet-lift {
+  30%,
+  70% {
+    transform: translate(var(--lift-x), -3px) rotate(var(--tilt));
+  }
+}
+@keyframes beet-spin {
+  80% {
+    transform: rotate(370deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes beet-flash {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
