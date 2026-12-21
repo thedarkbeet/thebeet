@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beet — Brand &amp; Design System</title>
+    <link rel="icon" href="assets/beet.svg" />
+    <link rel="stylesheet" href="beet.css" />
+    <link rel="stylesheet" href="guide.css" />
+    <script defer src="guide.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="beet-brand" href="#"
+        ><img src="assets/beet.svg" width="36" height="36" alt="" /><span>thebeet<span>.dev</span></span></a
+      >
+      <nav>
+        <a href="#identity">Identity</a><a href="#colors">Color</a><a href="#type">Type</a><a href="#ui">Components</a
+        ><a href="#kit">Assets</a>
+      </nav>
+      <button id="theme" class="beet-button">Light mode</button>
+    </header>
+    <main>
+      <div class="cover">
+        <small>THEBEET.DEV &nbsp; / &nbsp; V1.0</small>
+        <h1>Beet Design<br />System<span>.</span></h1>
+        <a class="beet-button primary" href="#kit">Get assets ↓</a>
+      </div>
+      <section id="identity">
+        <h2><small>01</small> Visual identity</h2>
+        <div class="identity">
+          <div class="beet-panel blueprint">
+            <div class="grid"><img src="assets/beet.svg" alt="Beet mark on an 18 by 18 pixel grid" /></div>
+            <small>18 × 18 &nbsp; / &nbsp; MASTER</small>
+          </div>
+          <div class="plates">
+            <a class="beet-panel" data-theme="dark" href="assets/logo-on-dark.svg" download
+              ><img src="assets/logo-on-dark.svg" alt="Download logo for dark surfaces" />↓ SVG</a
+            >
+            <a class="beet-panel" data-theme="light" href="assets/logo-on-light.svg" download
+              ><img src="assets/logo-on-light.svg" alt="Download logo for light surfaces" />↓ SVG</a
+            >
+          </div>
+        </div>
+        <p>
+          Use the full name on first contact. Use the beet alone for avatars and favicons. Keep three grid cells clear
+          on every side. Scale in whole multiples of 18 whenever possible.
+        </p>
+        <div class="row">
+          <a href="assets/beet.svg" download>Master SVG ↓</a><a href="assets/beet.png" download>Transparent PNG ↓</a
+          ><a href="assets/beet-white.svg" download>White ↓</a><a href="assets/beet-black.svg" download>Black ↓</a>
+        </div>
+      </section>
+      <section id="colors">
+        <h2><small>02</small> Color</h2>
+        <p>
+          Keep the mark constant. Use the theme’s accent for links and actions. Select a swatch to copy its hex value.
+        </p>
+        <div class="swatches" id="palette"></div>
+        <div class="row">
+          <a href="assets/colors.json" download>Color tokens ↓</a><a href="beet.css" download>Stylesheet ↓</a
+          ><span role="status" id="notice"></span>
+        </div>
+      </section>
+      <section id="type">
+        <h2><small>03</small> Typography &amp; spacing</h2>
+        <div class="sample">
+          <b>Serhii Buriak<span>.</span></b
+          ><small>Display / 60–92</small>
+        </div>
+        <div class="sample"><strong>Selected projects</strong><small>Section / 30–40</small></div>
+        <div class="sample">I build web apps with TypeScript, React and Node.js.<small>Body / 16</small></div>
+        <div class="sample"><code>Calgary, Canada</code><small>Mono / 13</small></div>
+        <p>Helvetica Neue or Arial for reading. SF Mono or Consolas for labels and technical details.</p>
+        <div class="row" id="spacing"></div>
+      </section>
+      <section id="ui">
+        <h2><small>04</small> Components</h2>
+        <div class="beet-panel controls">
+          <div class="row">
+            <a class="beet-button primary" href="assets/beet.svg" download>Download SVG ↓</a
+            ><a class="beet-button" href="#identity">View logo ↑</a
+            ><button disabled class="beet-button">Disabled</button>
+          </div>
+          <div class="row">
+            <span class="beet-tag">TypeScript</span><span class="beet-tag">React</span
+            ><span class="beet-tag">PostgreSQL</span>
+          </div>
+          <label>Project name<input class="beet-input" placeholder="BeetForge" /></label>
+          <label
+            >Project URL<input
+              class="beet-input"
+              type="url"
+              id="url"
+              aria-describedby="hint"
+              aria-invalid="true"
+              value="thebeet.dev"
+            /><small id="hint">Include https:// in the URL.</small></label
+          >
+        </div>
+      </section>
+      <section id="kit">
+        <h2><small>05</small> Brand assets</h2>
+        <div class="kit">
+          <div class="beet-panel avatar">
+            <img src="assets/avatar-512.png" alt="Circular avatar" />
+            <div class="row">
+              <a href="assets/avatar-180.png" download>180 ↓</a><a href="assets/avatar-512.png" download>512 ↓</a
+              ><a href="assets/avatar-1024.png" download>1024 ↓</a>
+            </div>
+          </div>
+          <a href="assets/social.png" download
+            ><img src="assets/social.png" alt="Serhii Buriak social card" />Link preview · 1200 × 630 ↓</a
+          >
+          <a href="assets/profile.png" download
+            ><img src="assets/profile.png" alt="thebeet.dev mountain banner" />Profile banner · 1584 × 396 ↓</a
+          >
+        </div>
+        <div class="row">
+          <a href="assets/logo-on-dark.png" download>Logo PNG on dark ↓</a
+          ><a href="assets/logo-on-light.png" download>Logo PNG on light ↓</a><a href="#">Back to top ↑</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

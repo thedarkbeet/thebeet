@@ -4,6 +4,8 @@ import { Icon } from "@/components/icons";
 import ProjectItem from "@/components/project-item/project-item";
 import SiteHeader from "@/components/site-header/site-header";
 
+import { Action } from "../../design-system/components";
+
 const github = "https://github.com/thedarkbeet";
 const email = "serhiiburiak19@gmail.com";
 
@@ -87,15 +89,15 @@ export default function Home() {
               been digging into network security and self-hosting.
             </p>
             <div className="actions">
-              <a className="primary" href="#projects">
+              <Action variant="primary" href="#projects">
                 View projects
                 <Icon name="down" />
-              </a>
-              <a href={github}>
+              </Action>
+              <Action href={github}>
                 <Icon name="github" />
                 {" "}
                 GitHub
-              </a>
+              </Action>
             </div>
           </div>
         </section>
@@ -163,15 +165,15 @@ export default function Home() {
             <div>
               <p>I’m open to roles in Calgary and remote work across Canada.</p>
               <div className="actions">
-                <a className="primary" href={`mailto:${email}`}>
+                <Action variant="primary" href={`mailto:${email}`}>
                   <Icon name="mail" />
                   {email}
-                </a>
-                <a href={github}>
+                </Action>
+                <Action href={github}>
                   <Icon name="github" />
                   {" "}
                   GitHub
-                </a>
+                </Action>
               </div>
             </div>
           </section>

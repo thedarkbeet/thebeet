@@ -48,6 +48,9 @@ importers:
       lint-staged:
         specifier: ^16.2.7
         version: 16.2.7
+      sharp:
+        specifier: 0.34.5
+        version: 0.34.5
       tailwindcss:
         specifier: ^4
         version: 4.1.18

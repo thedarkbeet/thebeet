@@ -1,0 +1,30 @@
+{
+  "brand": {
+    "leaf": "#72d5a3",
+    "root": "#ff467e",
+    "shine": "#ffabbe",
+    "shade": "#b8205a"
+  },
+  "dark": {
+    "bg": "#0a0b11",
+    "card": "#12131d",
+    "ink": "#f7f7fb",
+    "text": "#b5b7c6",
+    "line": "#272935",
+    "accent": "#ff6291",
+    "focus": "#759aff",
+    "success": "#62e3a1",
+    "error": "#ff9586"
+  },
+  "light": {
+    "bg": "#f7f7fc",
+    "card": "#ffffff",
+    "ink": "#151621",
+    "text": "#525568",
+    "line": "#dcdde7",
+    "accent": "#ae194f",
+    "focus": "#315ac8",
+    "success": "#116941",
+    "error": "#aa3422"
+  }
+}
