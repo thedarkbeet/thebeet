@@ -5,7 +5,7 @@
   </picture>
 </a>
 
-My personal site and résumé. A few projects I’ve built, where I’ve worked, and a little pixel art inspired by the Canadian Rockies.
+My personal site. A few projects I’ve built, where I’ve worked, and a little pixel art.
 
 I built it with Next.js, React, TypeScript and Tailwind CSS. The pixel beet has its own [design system](design-system/README.md).
 
