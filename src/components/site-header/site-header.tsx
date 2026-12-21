@@ -1,114 +1,82 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useState } from "react";
 
-type Theme = "light" | "dark";
+import { Icon } from "../icons";
 
-const NAV_ITEMS = [
-  { id: "about", label: "about" },
-  { id: "stack", label: "stack" },
-  { id: "work", label: "work" },
-  { id: "projects", label: "projects" },
-  { id: "contact", label: "contact" },
-];
-
-function readInitialTheme(): Theme {
-  if (typeof document === "undefined") {
-    return "light";
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem("theme", next);
   }
-  const attr = document.documentElement.getAttribute("data-theme");
-  if (attr === "light" || attr === "dark") {
-    return attr;
+  catch {
+    // The current page still works when storage is disabled.
   }
-  return "light";
 }
 
-function SiteHeader() {
-  const [theme, setTheme] = useState<Theme>("light");
-  const [mounted, setMounted] = useState(false);
-  const [navOpen, setNavOpen] = useState(false);
-
-  useEffect(() => {
-    setTheme(readInitialTheme());
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) {
-      return;
-    }
-    document.documentElement.setAttribute("data-theme", theme);
-    try {
-      window.localStorage.setItem("theme", theme);
-    }
-    catch {
-    }
-  }, [theme, mounted]);
-
-  function toggleTheme() {
-    setTheme(prev => (prev === "light" ? "dark" : "light"));
-  }
-
-  function closeNav() {
-    setNavOpen(false);
-  }
-
+export default function SiteHeader() {
+  const [open, setOpen] = useState(false);
   return (
-    <header className="hf-header">
-      <a className="hf-logo" href="#top">
-        <span className="hf-logo-name">thebeet</span>
-        <span className="hf-logo-tld">.dev</span>
-      </a>
-
-      <nav aria-label="Primary" className="hf-nav-desktop">
-        {NAV_ITEMS.map(item => (
-          <a key={item.id} className="hf-nav-link" href={`#${item.id}`}>
-            {item.label}
-          </a>
-        ))}
-      </nav>
-
-      <div className="hf-header-actions">
+    <header
+      onKeyDown={(event) => {
+        if (event.key === "Escape")
+          setOpen(false);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setOpen(false);
+      }}
+    >
+      <div className="wrap bar">
+        <a className="brand" href="#top" onClick={() => setOpen(false)}>
+          <Image alt="" src="/icon.svg" width={34} height={34} />
+          <span>
+            thebeet
+            <span>.dev</span>
+          </span>
+        </a>
         <button
-          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-          className="hf-theme-toggle"
+          className="burger"
+          type="button"
+          aria-label="Navigation menu"
+          aria-expanded={open}
+          aria-controls="nav"
+          onClick={() => setOpen(!open)}
+        >
+          <Icon name={open ? "close" : "menu"} />
+        </button>
+        <nav id="nav" className={open ? "open" : ""}>
+          {["Projects", "Experience", "About"].map(label => (
+            <a
+              onClick={() => setOpen(false)}
+              key={label}
+              href={`#${label.toLowerCase()}`}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <button
+          type="button"
+          className="theme"
+          aria-label="Toggle light and dark theme"
           onClick={toggleTheme}
-          type="button"
         >
-          <span aria-hidden="true" className="hf-theme-dot" />
-          <span>{theme === "light" ? "light" : "dark"}</span>
+          <Icon name="sun" />
+          <Icon name="moon" />
         </button>
-
-        <button
-          aria-controls="hf-mobile-menu"
-          aria-expanded={navOpen}
-          aria-label={navOpen ? "Close menu" : "Open menu"}
-          className="hf-burger"
-          onClick={() => setNavOpen(open => !open)}
-          type="button"
+        <a
+          className="contact-link"
+          href="#contact"
+          onClick={() => setOpen(false)}
         >
-          {navOpen ? "×" : "☰"}
-        </button>
+          Get in touch
+          <Icon name="arrow" />
+        </a>
       </div>
-
-      <nav
-        aria-label="Mobile"
-        className={`hf-nav-mobile${navOpen ? " is-open" : ""}`}
-        id="hf-mobile-menu"
-      >
-        {NAV_ITEMS.map(item => (
-          <a
-            key={item.id}
-            className="hf-nav-mobile-link"
-            href={`#${item.id}`}
-            onClick={closeNav}
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
     </header>
   );
 }
-
-export default SiteHeader;
